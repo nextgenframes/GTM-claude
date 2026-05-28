@@ -1,36 +1,140 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LaunchPilot AI
+
+A modern SaaS web app that helps small businesses launch and grow using AI-powered go-to-market workflows.
+
+## Features
+
+- **Authentication**: Email/password login with Supabase Auth
+- **Onboarding**: Multi-step wizard to collect business information
+- **Dashboard**: AI-powered GTM strategy, daily tasks, content calendar, competitor insights, and KPIs
+- **AI Features**: 
+  - Customer persona generation
+  - Competitor analysis
+  - Launch plan creation
+  - Social media post generation
+  - Email campaign creation
+  - Ad copy generation
+  - SEO keyword suggestions
+  - Landing page copy generation
+- **Campaign Management**: Create and track marketing campaigns
+- **Content Generator**: Create marketing content with AI assistance
+- **Analytics**: Track key metrics and performance
+- **Settings**: User profile and account management
+
+## Tech Stack
+
+- **Framework**: Next.js 15 (App Router)
+- **Language**: TypeScript
+- **Styling**: TailwindCSS with shadcn/ui components
+- **Authentication**: Supabase Auth
+- **Database**: Supabase PostgreSQL
+- **AI**: OpenAI API (GPT-4 Turbo)
+- **Deployment**: Vercel ready
 
 ## Getting Started
 
-First, run the development server:
+### Prerequisites
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+- Node.js 18+ and npm
+- Supabase account
+- OpenAI API key
+
+### Installation
+
+1. Clone the repository:
+   ```bash
+   git clone <repository-url>
+   cd launchpilot-ai
+   ```
+
+2. Install dependencies:
+   ```bash
+   npm install
+   ```
+
+3. Set up environment variables:
+   Create a `.env.local` file in the root directory with:
+   ```
+   NEXT_PUBLIC_SUPABASE_URL=your_supabase_url_here
+   NEXT_PUBLIC_SUPABASE_ANON_KEY=your_supabase_anon_key_here
+   OPENAI_API_KEY=your_openai_api_key_here
+   ```
+
+4. Set up Supabase:
+   - Create a new Supabase project
+   - Run the migration script in `supabase/migrations/20260526000001_initial_schema.sql`
+   - Enable email/password authentication in Supabase Auth settings
+
+5. Run the development server:
+   ```bash
+   npm run dev
+   ```
+
+6. Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## Project Structure
+
+```
+src/
+├── app/
+│   ├── auth/           # Authentication pages (login/signup)
+│   ├── dashboard/      # Main dashboard with layout protection
+│   ├── onboarding/     # Multi-step onboarding wizard
+│   ├── campaigns/      # Campaign management
+│   ├── content/        # AI content generation
+│   ├── analytics/      # Analytics and reporting
+│   ├── settings/       # User settings and profile
+│   ├── layout.tsx      # Root layout
+│   └── page.tsx        # Landing page
+├── components/         # Reusable UI components
+├── lib/                # Utility functions and services
+│   ├── ai/             # OpenAI integration services
+│   ├── supabase.ts     # Supabase client setup
+│   └── utils.ts        # Utility functions
+├── supabase/           # Supabase migrations
+└── public/             # Static assets
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Database Schema
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The application uses the following tables:
+- `profiles`: User profile information
+- `businesses`: Business information collected during onboarding
+- `campaigns`: Marketing campaigns
+- `generated_content`: AI-generated marketing content
+- `tasks`: User tasks and to-dos
+- `analytics`: Performance metrics and analytics
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+| Variable | Description |
+|----------|-------------|
+| `NEXT_PUBLIC_SUPABASE_URL` | Supabase project URL |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Supabase anonymous key |
+| `OPENAI_API_KEY` | OpenAI API key for AI features |
 
-To learn more about Next.js, take a look at the following resources:
+## Available Scripts
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm start` - Start production server
+- `npm run lint` - Run ESLint
+- `npm run dev:turbo` - Start dev server with TurboPack (experimental)
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Deployment
 
-## Deploy on Vercel
+The application is ready for deployment on Vercel:
+1. Push the code to a GitHub repository
+2. Import the project in Vercel
+3. Add the environment variables in Vercel project settings
+4. Vercel will automatically build and deploy the application
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## License
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project is proprietary and confidential.
+
+## Acknowledgments
+
+- Built with Next.js 15, TailwindCSS, and shadcn/ui
+- Powered by Supabase for authentication and database
+- AI capabilities provided by OpenAI's GPT-4 Turbo# GTM-claude
